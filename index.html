@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С Новым 2027 годом, Вика!</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;color:#fff8df;font-family:Georgia,serif;background:radial-gradient(circle at top,#17614f,#062b2a 65%,#031817)}
+.card{position:relative;width:min(760px,100%);padding:clamp(28px,6vw,58px);text-align:center;border:2px solid #d9b85f;border-radius:26px;background:linear-gradient(145deg,rgba(8,54,46,.96),rgba(4,29,34,.97));box-shadow:0 20px 70px #0008;overflow:hidden}
+.card:before{content:"";position:absolute;inset:10px;border:1px solid #d9b85f66;border-radius:18px;pointer-events:none}
+.year{font:900 clamp(76px,18vw,150px)/1 Arial,sans-serif;letter-spacing:5px;color:#f5d477;text-shadow:0 5px 0 #805b20,0 0 30px #f4d47755}
+h1{font-size:clamp(27px,5vw,42px);margin:18px 0;color:#ffe9a8}
+p{font-size:clamp(17px,2.5vw,21px);line-height:1.65;margin:16px auto;max-width:570px}
+.tree{font-size:54px;margin:12px 0}.sign{margin-top:28px;font-size:21px;color:#f5d477}.love{margin-top:28px;font-size:clamp(22px,4vw,30px);color:#ffb5c5;font-weight:bold}
+#gate{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:#031817f5}
+.gatebox{width:min(390px,100%);padding:30px;text-align:center;border:1px solid #d9b85f;border-radius:20px;background:#0b3d35}
+input,button{font:inherit;border-radius:10px;padding:12px 16px;border:0}input{width:100%;margin:12px 0;background:#fff;color:#123}button{background:#e8c66c;color:#173b31;font-weight:bold;cursor:pointer}
+#error{min-height:22px;color:#ffc0c0;font:14px Arial,sans-serif}
+</style>
+</head>
+<body>
+<div id="gate">
+ <div class="gatebox">
+  <div style="font-size:42px">🎄</div>
+  <h2>Открытка для Вики</h2>
+  <p style="font-size:16px">Введи пароль, чтобы открыть поздравление.</p>
+  <form id="unlock"><input id="pass" type="password" placeholder="Пароль" autocomplete="off" aria-label="Пароль"><button type="submit">Открыть открытку</button></form>
+  <div id="error"></div>
+ </div>
+</div>
+<main class="card">
+ <div class="year">2027</div>
+ <div class="tree">🎄</div>
+ <h1>С Новым годом, Вика!</h1>
+ <p>Вика Гордеева, пусть 2027 год принесёт тебе много радости, ярких впечатлений, приятных сюрпризов и исполнения самых заветных желаний.</p>
+ <p>Желаю крепкого здоровья, счастья, удачи и побольше поводов улыбаться!</p>
+ <div class="sign">Санта (Сергей)</div>
+ <div class="love">Я тебя люблю, Вика! ❤️</div>
+</main>
+<script>
+document.getElementById('unlock').addEventListener('submit',function(e){
+ e.preventDefault();
+ if(document.getElementById('pass').value==='2027'){
+  document.getElementById('gate').remove();
+ }else{
+  document.getElementById('error').textContent='Неверный пароль. Попробуй ещё раз.';
+ }
+});
+</script>
+</body></html>
