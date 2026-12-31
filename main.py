@@ -23,6 +23,8 @@ async def health():
 @app.post("/notify")
 async def notify(request: Request):
     global last_notification
+    if os.environ.get("NOTIFICATIONS_ENABLED", "true").lower() != "true":
+        raise HTTPException(status_code=503, detail="Уведомления временно отключены.")
     now = time.time()
     if now - last_notification < COOLDOWN_SECONDS:
         raise HTTPException(status_code=429, detail="Подожди несколько секунд перед повторным нажатием.")
