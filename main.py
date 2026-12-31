@@ -14,7 +14,7 @@ app.add_middleware(
 )
 
 last_notification = 0.0
-COOLDOWN_SECONDS = 600
+COOLDOWN_SECONDS = 5
 
 @app.get("/")
 async def health():
@@ -25,7 +25,7 @@ async def notify(request: Request):
     global last_notification
     now = time.time()
     if now - last_notification < COOLDOWN_SECONDS:
-        raise HTTPException(status_code=429, detail="Уведомление уже недавно отправлялось.")
+        raise HTTPException(status_code=429, detail="Подожди несколько секунд перед повторным нажатием.")
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     chat_id = os.environ.get("OWNER_CHAT_ID")
     if not token or not chat_id:
